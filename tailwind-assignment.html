@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Bean &amp; Brew — Tailwind CSS Assignment</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css"/>
+
+  <!--
+    ============================================================
+    TAILWIND CSS IS ALREADY LOADED FOR YOU (line below).
+    Your job: add Tailwind utility classes to the HTML elements
+    to turn this plain page into a beautiful, responsive website.
+
+    DO NOT change the HTML structure or the text.
+    ONLY add class="..." attributes to style the elements.
+    ============================================================
+  -->
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+
+<body class="bg-amber-50 text-gray-800 font-sans">
+
+  <!-- ========================================================= -->
+  <!-- SECTION 1: NAVIGATION BAR                                  -->
+  <!-- Hint: make this a horizontal bar. Logo on the left,        -->
+  <!-- links in the middle/right, button on the far right.        -->
+  <!-- Try: flex, justify-between, items-center, gap, padding.    -->
+  <!-- ========================================================= -->
+  <header class="bg-white shadow-md sticky top-0 z-50">
+    <nav class="max-w-7xl mx-auto flex items-center justify-between px-6 py-5">
+      <a href="#" class="text-3xl font-bold text-amber-700 hover:text-amber-800 transition">Bean &amp; Brew</a>
+      <ul class="hidden md:flex items-center gap-8 text-lg font-medium">
+        <li class="hover:text-amber-700 transition duration-300"><a href="#menu">Menu</a></li>
+        <li class="hover:text-amber-700 transition duration-300"><a href="#about">About</a></li>
+        <li class="hover:text-amber-700 transition duration-300"><a href="#contact">Contact</a></li>
+      </ul>
+      <button class=" hidden md:flex bg-amber-600 text-white px-5 py-2 rounded-lg hover:bg-amber-700 transition shadow-md ">Order Now</button>
+      <button id="menu-btn" class="md:hidden text-2xl text-amber-700">
+        <i id="menu-icon" class="fa-solid fa-bars"></i>
+
+      </button>
+    </nav>
+
+    <div id="menu-mobile" class="hidden px-7 pb-6">
+      <ul class="flex flex-col gap-4 py-4 text-amber-700">
+        <li class="hover:text-amber-700 transition duration-300"><a href="#menu">Menu</a></li>
+        <li class="hover:text-amber-700 transition duration-300"><a href="#about">About</a></li>
+        <li class="hover:text-amber-700 transition duration-300"><a href="#contact">Contact</a></li>
+      </ul>
+      <button class="block bg-amber-600 text-white px-5 py-2 rounded-lg hover:bg-amber-700 transition shadow-md ">Order Now</button>
+    </div>
+  </header>
+
+  <!-- ========================================================= -->
+  <!-- SECTION 2: HERO                                            -->
+  <!-- Hint: a big, bold headline. Center it or use two columns.  -->
+  <!-- Try: text-4xl/5xl, font-bold, max-w, mx-auto, py, bg color.-->
+  <!-- ========================================================= -->
+  <section class=" relative bg-[url('./img/coffee.png.jpg')] bg-cover bg-center bg-no-repeat h-[700px] border-2  text-white  text-center">
+    <div class="absolute inset-0 bg-black/50"></div>
+    <div class="absolute inset-0 bg-black/50 px-4 md:px-20 py-3 flex flex-col justify-center items-center ">
+    <h1 class="text-5xl  md:text-7xl font-bold mb-10 md:mb-20">Great coffee, made with <span class="text-amber-600 font-mono font-bold"> love.</span> </h1>
+    <p  class="text-xl md:text-2xl max-w-2xl  mb-8 text-center">Freshly roasted beans, brewed to perfection, served in a cozy space you'll never want to leave. Start your morning the right way.</p>
+    <div class="flex gap-4">
+      <button class="bg-amber-600 px-3 py-3 rounded-lg font-semibold hover:bg-amber-700 transition text-center">Order Now</button>
+      <button class="bg-amber-600 px-6 py-3 rounded-lg font-semibold hover:bg-amber-700 transition">View Our Menu</button>
+    </div></div>
+  </section>
+
+  <!-- ========================================================= -->
+  <!-- SECTION 3: FEATURES (3 CARDS)                              -->
+  <!-- Hint: put these three in a row on desktop, stacked on      -->
+  <!-- mobile. Try: grid, grid-cols-1, md:grid-cols-3, gap,       -->
+  <!-- rounded, shadow, p-6, text-center.                         -->
+  <!-- ========================================================= -->
+  <section>
+    <h2 class="text-4xl font-bold text-center mb-12 mt-12">Why choose us?</h2>
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5 ml-7 mr-7">
+      <article class="bg-white rounded-xl shadow-lg p-8 text-center hover:shadow-2xl transition">
+        <span class="text-5xl block mb-5"> &#9749; </span>
+        <h3 class="text-2xl font-semibold mb-3"> Fresh Beans </h3>
+        <p class="text-gray-600"> We roast our beans in small batches every week so every cup tastes its best.</p>
+      </article>
+      <article class="bg-white rounded-xl shadow-lg p-8 text-center hover:shadow-2xl transition">
+        <span class="text-5xl block mb-5"> &#9889;</span>
+        <h3 class="text-2xl font-semibold mb-3">Fast Service</h3>
+        <p class="text-gray-600">Order ahead and skip the line. Your coffee is ready when you walk in.</p>
+      </article>
+      <article class="bg-white rounded-xl shadow-lg p-8 text-center hover:shadow-2xl transition">
+        <span class="text-5xl block mb-5">&#127968;</span>
+        <h3 class="text-2xl font-semibold mb-3">Cozy Space</h3>
+        <p class="text-gray-600">Comfy seats, free Wi-Fi, and good music. The perfect spot to work or relax.</p>
+      </article>
+    </div>
+  </section>
+
+  <!-- ========================================================= -->
+  <!-- SECTION 4: MENU (CARD GRID)                                -->
+  <!-- Hint: a responsive grid of menu cards. Each card shows a   -->
+  <!-- name, a description, and a price. Try: grid-cols-2 or 3,   -->
+  <!-- border, rounded, p-4, flex justify-between for the price.  -->
+  <!-- ========================================================= -->
+  <section id="menu" class="bg-white py-20 px-6">
+    <h2 class="text-4xl font-bold text-center mb-12">Our Menu</h2>
+    <div  class="max-w-7xl mx-auto grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8">
+      <article  class="border border-gray-200 rounded-xl p-6 shadow hover:shadow-xl transition">
+        <h3  class="text-2xl font-semibold mb-3">Espresso</h3>
+        <p class="text-gray-600 mb-5">Rich and bold, a classic single shot.</p>
+        <span class="font-bold text-amber-600 text-xl">&#8358;1,200</span>
+      </article>
+      <article class="border border-gray-200 rounded-xl p-6 shadow hover:shadow-xl transition">
+        <h3 class="text-2xl font-semibold mb-3">Cappuccino</h3>
+        <p>Espresso with steamed milk and a thick layer of foam.</p>
+        <span class="font-bold text-amber-600 text-xl">&#8358;1,800</span>
+      </article>
+      <article class="border border-gray-200 rounded-xl p-6 shadow hover:shadow-xl transition">
+        <h3 class="text-2xl font-semibold mb-3">Café Latte</h3>
+        <p>Smooth espresso with plenty of steamed milk.</p>
+        <span class="font-bold text-amber-600 text-xl">&#8358;2,000</span>
+      </article>
+      <article class="border border-gray-200 rounded-xl p-6 shadow hover:shadow-xl transition">
+        <h3 class="text-2xl font-semibold mb-3">Cold Brew</h3>
+        <p>Slow-steeped for 18 hours. Smooth and refreshing.</p>
+        <span class="font-bold text-amber-600 text-xl">&#8358;2,200</span>
+      </article>
+      <article class="border border-gray-200 rounded-xl p-6 shadow hover:shadow-xl transition">
+        <h3 class="text-2xl font-semibold mb-3" > Mocha </h3>
+        <p>Chocolate and espresso, topped with whipped cream.</p>
+        <span class="font-bold text-amber-600 text-xl">&#8358;2,500</span>
+      </article>
+      <article class="border border-gray-200 rounded-xl p-6 shadow hover:shadow-xl transition">
+        <h3 class="text-2xl font-semibold mb-3">Hot Chocolate</h3>
+        <p>Rich cocoa made with real melted chocolate.</p>
+        <span class="font-bold text-amber-600 text-xl">&#8358;1,900</span>
+      </article>
+    </div>
+  </section>
+
+  <!-- ========================================================= -->
+  <!-- SECTION 5: ABOUT (TWO COLUMNS)                             -->
+  <!-- Hint: text on one side, an image box on the other.         -->
+  <!-- Try: flex or grid-cols-2, items-center, gap-8. On mobile,  -->
+  <!-- stack them. The empty div is an image placeholder — give   -->
+  <!-- it a background colour and a fixed height, or add an <img>.-->
+  <!-- ========================================================= -->
+  <section id="about" class="max-w-7xl mx-auto py-20 px-6 grid md:grid-cols-2 gap-12 items-center" >
+    <div>
+      <h2 class="text-4xl font-bold mb-6">Our Story</h2>
+      <p  class="text-gray-600 leading-8 mb-5">Bean &amp; Brew started in 2020 with a simple idea: everyone deserves a really good cup of coffee. What began as a tiny corner stand is now a favourite spot in the neighbourhood.</p>
+      <p>We source our beans directly from local farmers, roast them ourselves, and serve them with a smile. Come say hello.</p>
+    </div>
+    <div class=" flex items-center justify-center shadow-lg">
+      <!-- image placeholder -->
+      <img src='./img/coffee_2.jpg' class="rounded-xl h-80 w-full object-cover">
+    </div>
+  </section>
+
+  <!-- ========================================================= -->
+  <!-- SECTION 6: CONTACT FORM                                    -->
+  <!-- Hint: center the form, limit its width, space the fields.  -->
+  <!-- Try: max-w-md, mx-auto, flex flex-col, gap, and style the  -->
+  <!-- inputs: border, rounded, p-2, w-full, focus:ring.          -->
+  <!-- ========================================================= -->
+  <section id="contact class= "bg-gray-100 py-20 px-6">
+    <h2  class="text-4xl font-bold text-center mb-10">Get in touch</h2>
+    <form class="max-w-xl mx-auto bg-white p-8 rounded-xl shadow-lg space-y-6 mb-6">
+      <div class="flex flex-col gap-2">
+        <label for="name" label class="font-semibold">Name</label>
+        <input type="text" id="name" placeholder="Your name" class="w-full border border-gray-300 rounded-lg p-3 focus:ring-1 focus:ring-amber-500 focus:outline-none">
+      </div>
+      <div  class="flex flex-col gap-2">
+        <label for="email">Email</label>
+        <input type="email" id="email" placeholder="you@example.com" class="w-full border border-gray-300 rounded-lg p-3 focus:ring-1 focus:ring-amber-500 focus:outline-none">
+      </div>
+      <div  class="flex flex-col gap-2">
+        <label for="message">Message</label>
+        <textarea id="message" placeholder="Tell us what's on your mind..."
+         class= "w-full border border-gray-300 rounded-lg p-3 focus:ring-1 focus:ring-amber-500 focus:outline-none"></textarea>
+      </div>
+      <button type="submit" class="w-full bg-amber-600 text-white py-3 rounded-lg hover:bg-amber-700 transition">Send Message</button>
+    </form>
+  </section>
+
+  <!-- ========================================================= -->
+  <!-- SECTION 7: FOOTER                                          -->
+  <!-- Hint: multiple columns of links, then a copyright line     -->
+  <!-- underneath. Try: grid-cols-3, gap, a dark bg, light text,  -->
+  <!-- border-t, and a centered bottom row.                       -->
+  <!-- ========================================================= -->
+  <footer class="bg-gray-900 text-white pt-14" >
+    <div class="max-w-7xl mx-auto grid md:grid-cols-3 gap-10 px-6 pb-10">
+      <div>
+        <h4 class="text-xl font-bold mb-4 text-amber-800">Bean &amp; Brew</h4>
+        <p class="text-gray-300">Great coffee, made with love since 2020.</p>
+      </div>
+      <div>
+        <h4 class="text-xl font-bold mb-4">Links</h4>
+        <ul class="space-y-2">
+          <li><a href="#menu" class="text-gray-300 hover:text-amber-400 transition">Menu</a></li>
+          <li><a href="#about" class="text-gray-300 hover:text-amber-400 transition">About</a></li>
+          <li><a href="#contact" class="text-gray-300 hover:text-amber-400 transition">Contact</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4 class="text-xl font-bold mb-4 text-amber-800">Opening Hours</h4>
+        <p  class="text-gray-300">Mon–Fri: 7am – 8pm</p>
+        <p  class="text-gray-300">Sat–Sun: 8am – 10pm</p>
+      </div>
+    </div>
+    <p  class="border-t border-gray-700 text-center py-6 text-gray-400">&copy; 2026 Bean &amp; Brew. All rights reserved.</p>
+  </footer>
+<script>
+  const menuBtn = document.getElementById("menu-btn");
+  const menuIcon = document.getElementById("menu-icon");
+  const menuMobile = document.getElementById("menu-mobile");
+
+  menuBtn.addEventListener("click", () => {
+    menuMobile.classList.toggle("hidden");
+
+    if (menuMobile.classList.contains("hidden")) {
+      menuIcon.classList.remove("fa-xmark");
+      menuIcon.classList.add("fa-bars");
+    } else {
+      menuIcon.classList.remove("fa-bars");
+      menuIcon.classList.add("fa-xmark");
+    }
+  });
+</script>
+</body>
+</html>
